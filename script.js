@@ -12,6 +12,52 @@ const ETAPES = [
   { type: "video", fichier: "photos/video.mp4",  legende: "Un petit souvenir pour une journée qui t’appartient." }
 ];
 
+const FILM = [
+  {
+    type: "photo",
+    image: "photos/film-01.png",
+    titre: "Le premier souvenir",
+    legende: "On dirait que même dans tes pensées, les études te rattrapaient !"
+  },
+  {
+    type: "jeu",
+    titre: "Le grand mystère des études",
+    question: "Qui t’a donc envoyé continuer les études, même ?",
+    choix: ["Les études 😩", "Les vacances 😎", "Un peu des deux 😅"]
+  },
+  {
+    type: "photo",
+    image: "photos/film-02.png",
+    titre: "Un instant en classe",
+    legende: "Petit retour sur les années d’école. Reconnais-tu ce moment ?"
+  },
+  {
+    type: "jeu",
+    titre: "Défi d’observation",
+    question: "Quelle couleur ressort le plus sur cette photo ?",
+    choix: ["Bleu 💙", "Orange 🧡", "Violet 💜"],
+    bonneReponse: 0
+  },
+  {
+    type: "photo",
+    image: "photos/film-03.png",
+    titre: "La star du jour",
+    legende: "Avec ces oreilles de chien, le filtre a trouvé sa muse. 🐶"
+  },
+  {
+    type: "jeu",
+    titre: "Choisis le titre du chapitre",
+    question: "Quel titre donnerais-tu à cette photo ?",
+    choix: ["La star du jour ✨", "Mission toutou 🐶", "Kenza, toujours unique 💜"]
+  },
+  {
+    type: "photo",
+    image: "photos/film-04.png",
+    titre: "Un souvenir en noir et blanc",
+    legende: "Le décor change, mais l’allure reste. Fin du petit film… la surprise continue !"
+  }
+];
+
 /* =====================================================
    2. LE CODE : tu n'as pas besoin d'y toucher au début
    ===================================================== */
@@ -19,6 +65,8 @@ const ETAPES = [
 // On récupère les éléments de la page grâce à leur id
 const ecrans = {
   identification: document.getElementById("ecran-identification"),
+  filmIntro: document.getElementById("ecran-film-intro"),
+  film: document.getElementById("ecran-film"),
   jeu: document.getElementById("ecran-jeu"),
   confirmation: document.getElementById("ecran-confirmation"),
   description: document.getElementById("ecran-description"),
@@ -36,6 +84,7 @@ const barreProgression = document.getElementById("barre-progression");
 
 // Cette variable retient où on en est (0 = première étape)
 let etape = 0;
+let etapeFilm = 0;
 const souvenirsDecouverts = new Set();
 let choixFinal = "";
 let descriptionFinale = "";
@@ -45,6 +94,79 @@ function montrerEcran(nom) {
   for (const cle in ecrans) {
     ecrans[cle].classList.toggle("visible", cle === nom);
   }
+}
+
+function afficherEtapeFilm(index) {
+  etapeFilm = index;
+  const chapitre = FILM[index];
+  const contenu = document.getElementById("contenu-film");
+  const continuer = document.getElementById("film-continuer");
+  const statut = document.getElementById("statut-film");
+  const titre = document.getElementById("titre-etape-film");
+
+  contenu.replaceChildren();
+  statut.textContent = "";
+  continuer.disabled = chapitre.type === "jeu";
+  continuer.innerHTML = index === FILM.length - 1
+    ? "Continuer vers le mini-code <span>→</span>"
+    : "Continuer <span>→</span>";
+
+  titre.textContent = chapitre.titre;
+  document.getElementById("compteur-film").textContent =
+    String(index + 1).padStart(2, "0") + " / " + String(FILM.length).padStart(2, "0");
+  document.getElementById("progression-film").style.width =
+    ((index + 1) / FILM.length * 100) + "%";
+  document.getElementById("film-precedent").hidden = index === 0;
+
+  if (chapitre.type === "photo") {
+    const image = document.createElement("img");
+    image.className = "film-photo";
+    image.src = chapitre.image;
+    image.alt = chapitre.titre + " de Kenza";
+    const legende = document.createElement("p");
+    legende.className = "film-caption";
+    legende.textContent = chapitre.legende;
+    contenu.append(image, legende);
+    return;
+  }
+
+  const jeu = document.createElement("div");
+  jeu.className = "film-mini-game";
+  const etiquette = document.createElement("p");
+  etiquette.className = "film-game-label";
+  etiquette.textContent = "MINI-JEU • " + String((index + 1) / 2).padStart(2, "0");
+  const question = document.createElement("h3");
+  question.textContent = chapitre.question;
+  const choix = document.createElement("div");
+  choix.className = "film-game-choices";
+
+  chapitre.choix.forEach((libelle, choixIndex) => {
+    const bouton = document.createElement("button");
+    bouton.className = "film-choice";
+    bouton.type = "button";
+    bouton.textContent = libelle;
+    bouton.addEventListener("click", () => {
+      choix.querySelectorAll("button").forEach(option => {
+        option.disabled = true;
+        option.classList.toggle("is-selected", option === bouton);
+      });
+      continuer.disabled = false;
+      statut.textContent = chapitre.bonneReponse === undefined
+        ? "Réponse validée ! Le film continue…"
+        : choixIndex === chapitre.bonneReponse
+          ? "Bien vu ! Tu as l’œil. Le film continue…"
+          : "Pas loin ! La bonne réponse était le bleu. Le film continue…";
+    });
+    choix.appendChild(bouton);
+  });
+
+  jeu.append(etiquette, question, choix);
+  contenu.appendChild(jeu);
+}
+
+function terminerFilm() {
+  montrerEcran("jeu");
+  jouerSequence();
 }
 
 // Affiche l'étape numéro n (photo ou vidéo + légende)
@@ -139,9 +261,25 @@ formulaireIdentification.addEventListener("submit", event => {
   if (!formulaireIdentification.reportValidity()) return;
 
   ageSaisi = champAge.value;
-  montrerEcran("jeu");
-  jouerSequence();
+  montrerEcran("filmIntro");
 });
+
+document.getElementById("lancer-film").addEventListener("click", () => {
+  afficherEtapeFilm(0);
+  montrerEcran("film");
+});
+document.getElementById("passer-film-intro").addEventListener("click", terminerFilm);
+document.getElementById("film-continuer").addEventListener("click", () => {
+  if (etapeFilm < FILM.length - 1) {
+    afficherEtapeFilm(etapeFilm + 1);
+  } else {
+    terminerFilm();
+  }
+});
+document.getElementById("film-precedent").addEventListener("click", () => {
+  if (etapeFilm > 0) afficherEtapeFilm(etapeFilm - 1);
+});
+document.getElementById("film-passer").addEventListener("click", terminerFilm);
 
 function jouerSequence() {
   peutRepondre = false;
