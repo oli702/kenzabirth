@@ -9,6 +9,8 @@ CARTE D'ANNIVERSAIRE - mode d'emploi
 4. Dans la galerie, clique sur "Scanner ce souvenir" sous une photo pour découvrir
    son message caché. À la fin, retourne la carte numérique : son verso compile
    son choix ou sa description, son âge et le nombre de secrets découverts.
+   Le QR code de la carte ouvre un portrait dédié de Kenza ; le lien "Ouvrir la
+   photo" permet d'y accéder depuis le même téléphone.
 5. Pour changer les photos, remplace les fichiers du dossier "photos" et modifie
    la liste ETAPES en haut de script.js. Garde kenza-description.png pour l'écran
    où elle décrit la photo.
