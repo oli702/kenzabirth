@@ -3,318 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b101d">
-  <meta name="description" content="Configuration d’un espace personnel.">
-  <title>Configuration du profil</title>
+  <meta name="theme-color" content="#8f245c">
+  <meta name="description" content="Une surprise d'anniversaire pour maman">
+  <title>Joyeux anniversaire maman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="confettis" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <main class="app awaiting-profile">
-    <header class="topbar">
-      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="project-name"><span class="prompt-mark">~/</span> <span id="nom-projet">user.profile</span> <span class="branch">✳ setup</span></p>
-      <span class="build-status"><i></i> workspace ready</span>
+  <main class="birthday-card">
+    <header class="hero">
+      <div class="flower flower-left" aria-hidden="true">✿</div>
+      <p class="occasion">BON ANNIVERSAIRE</p>
+      <h1>Joyeux anniversaire<br><span>maman</span></h1>
+      <p class="hero-text">Une maman exceptionnelle mérite une journée exceptionnelle.</p>
+      <button id="celebration-button" class="celebration-button" type="button">
+        <span aria-hidden="true">🎉</span> Célébrer maman
+      </button>
     </header>
 
-    <div class="workspace">
-      <aside class="sidebar" aria-label="Étapes de la surprise">
-        <p class="side-label">EXPLORATEUR</p>
-        <div class="tree-row active"><span class="file-icon">◈</span> README.md</div>
-        <div class="tree-row"><span class="file-icon js-icon">JS</span> birthday.js</div>
-        <div class="tree-row"><span class="file-icon image-icon">▧</span> photos/</div>
-        <div class="tree-child">photo1.jpg</div>
-        <div class="tree-child">photo2.jpg</div>
-        <div class="tree-child">photo3.jpg</div>
-        <div class="tree-child">video.mp4</div>
-        <div class="side-card">
-          <span class="side-spark">✦</span>
-          <p>PROJET DU JOUR</p>
-          <strong>Une amie<br>vraiment rare.</strong>
-          <span class="side-caption">Fait avec le cœur, compilé avec soin.</span>
-        </div>
-        <div class="sidebar-bottom"><span class="online-dot"></span> FRIENDSHIP_SERVER: ONLINE</div>
-      </aside>
-
-      <div class="content">
-        <div class="tabbar">
-          <div class="tab"><span class="tab-icon">◈</span> profile.md <span class="tab-close">×</span></div>
-          <span class="tab-meta">UTF-8&nbsp;&nbsp;|&nbsp;&nbsp;local</span>
-        </div>
-
-        <section id="ecran-identification" class="screen visible">
-          <div class="gate">
-            <p class="eyebrow"><span class="eyebrow-line"></span> CONFIGURATION DU PROFIL</p>
-            <div class="gate-icon" aria-hidden="true">&lt;/&gt;</div>
-            <h1 class="gate-title">Quelques infos<br><span>et on continue.</span></h1>
-            <p class="gate-description">Renseigne ces quelques informations pour configurer ton espace.</p>
-            <form id="form-identification" class="identity-form">
-              <div class="identity-fields">
-                <label class="field">
-                  <span>Ton prénom</span>
-                  <input id="prenom" name="given-name" type="text" autocomplete="given-name" required>
-                </label>
-                <label class="field">
-                  <span>Ton nom</span>
-                  <input id="nom" name="family-name" type="text" autocomplete="family-name" required>
-                </label>
-                <label class="field age-field">
-                  <span>Ton âge</span>
-                  <input id="age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" required>
-                </label>
-              </div>
-              <button class="run-button identity-submit" type="submit">
-                <span class="play-icon">▶</span>
-                <span>Continuer</span>
-                <kbd>ENTER</kbd>
-              </button>
-            </form>
-            <p class="privacy-note"><span>🔒</span> Ces informations restent sur cet appareil et ne sont pas conservées.</p>
-            <div class="auth-terminal"><span>➜</span> profile.setup --awaiting-user <i></i></div>
-          </div>
-        </section>
-
-        <section id="ecran-film-intro" class="screen">
-          <div class="decision-screen film-invitation">
-            <p class="eyebrow"><span class="eyebrow-line"></span> AVANT-PREMIÈRE PRIVÉE</p>
-            <div class="decision-icon" aria-hidden="true">▶</div>
-            <h1 class="game-title">Êtes-vous prête à suivre<br><span>le film de votre vie ?</span></h1>
-            <p class="game-description">Quelques images d’hier, quelques petits jeux… et la suite de la surprise vous attend après le générique.</p>
-            <div class="game-actions">
-              <button id="lancer-film" class="button" type="button">Oui, lançons le film <span>▶</span></button>
-              <button id="passer-film-intro" class="button secondary" type="button">Passer au mini-code</button>
-            </div>
-          </div>
-        </section>
-
-        <section id="ecran-film" class="screen">
-          <div class="film-header">
-            <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span> KENZA — LE FILM DE TA VIE</p>
-              <h2 id="titre-etape-film">Souvenir <span>en lecture.</span></h2>
-            </div>
-            <span id="compteur-film" class="step-counter">01 / 07</span>
-          </div>
-          <div class="progress-track"><span id="progression-film"></span></div>
-          <div id="contenu-film" class="film-content" aria-live="polite"></div>
-          <p id="statut-film" class="film-status" aria-live="polite"></p>
-          <div class="film-footer">
-            <button id="film-precedent" class="button secondary" type="button">← Retour</button>
-            <button id="film-continuer" class="button" type="button">Continuer <span>→</span></button>
-            <button id="film-passer" class="film-skip" type="button">Passer le film</button>
-          </div>
-        </section>
-
-        <section id="ecran-jeu" class="screen">
-          <div class="memory-game">
-            <p class="eyebrow"><span class="eyebrow-line"></span> MINI-JEU : TEST DE MÉMOIRE</p>
-            <div class="game-chip"><span>⌘</span> HUMAN CHECK <i>•</i> LEVEL 01</div>
-            <h1 class="game-title">Mémorise le<br><span>mini-code.</span></h1>
-            <p class="game-description">Observe la séquence de symboles, puis reproduis-la dans le même ordre pour continuer.</p>
-            <div class="sequence-panel">
-              <div class="sequence-heading"><span>SEQUENCE.BIN</span><span id="compteur-jeu">0 / 3</span></div>
-              <div class="memory-keys">
-                <button class="memory-key key-pink" type="button" data-key="0" aria-label="Symbole rose" disabled><span>♥</span></button>
-                <button class="memory-key key-purple" type="button" data-key="1" aria-label="Symbole violet" disabled><span>◆</span></button>
-                <button class="memory-key key-green" type="button" data-key="2" aria-label="Symbole vert" disabled><span>●</span></button>
-                <button class="memory-key key-yellow" type="button" data-key="3" aria-label="Symbole jaune" disabled><span>✦</span></button>
-              </div>
-              <p id="statut-jeu" class="game-status" aria-live="polite">Prépare-toi à mémoriser la séquence…</p>
-            </div>
-            <div class="game-actions">
-              <button id="rejouer-code" class="button secondary" type="button" disabled>↻ Revoir la séquence</button>
-              <button id="entrer-espace" class="button" type="button" hidden>Continuer <span>→</span></button>
-            </div>
-            <p class="game-footnote"><span>TIP</span> Pas de chrono. Tu peux rejouer la séquence autant que tu veux.</p>
-          </div>
-        </section>
-
-        <section id="ecran-confirmation" class="screen">
-          <div class="decision-screen">
-            <p class="eyebrow"><span class="eyebrow-line"></span> DERNIÈRE VÉRIFICATION</p>
-            <div class="decision-icon" aria-hidden="true">?</div>
-            <h1 class="game-title">Tu veux vraiment<br><span>continuer ?</span></h1>
-            <p class="game-description">Le mini-code est validé. La suite t’attend si tu en as envie.</p>
-            <div class="game-actions">
-              <button id="confirmer-oui" class="button" type="button">Oui, je continue <span>→</span></button>
-              <button id="confirmer-non" class="button secondary" type="button">Pas encore</button>
-            </div>
-          </div>
-        </section>
-
-        <section id="ecran-description" class="screen">
-          <div class="description-layout">
-            <figure class="description-photo">
-              <img src="photos/kenza-description.png" alt="Portrait de Kenza souriante">
-              <figcaption><span>PHOTO_01.PNG</span><span>PORTRAIT DETECTED</span></figcaption>
-            </figure>
-            <div class="decision-screen description-screen">
-              <p class="eyebrow"><span class="eyebrow-line"></span> PETITE QUESTION AVANT DE CONTINUER</p>
-              <div class="decision-icon" aria-hidden="true">✎</div>
-              <h1 class="game-title">Décris cette<br><span>fille.</span></h1>
-              <p class="game-description">En quelques mots, comment décrirais-tu cette personne ? Ta réponse apparaîtra à la fin.</p>
-              <form id="form-description" class="description-form">
-                <label class="field" for="description-personnelle">Ta description</label>
-                <textarea id="description-personnelle" name="description" rows="4" maxlength="500" required></textarea>
-                <div class="description-form-footer">
-                  <span id="compteur-description">0 / 500</span>
-                  <button class="button" type="submit">Valider ma réponse <span>→</span></button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        <section id="ecran-choix" class="screen">
-          <div class="decision-screen">
-            <p class="eyebrow"><span class="eyebrow-line"></span> QUESTION HAUTEMENT STRATÉGIQUE</p>
-            <div class="decision-icon" aria-hidden="true">♥</div>
-            <h1 class="game-title">L’argent ou<br><span>l’amour ?</span></h1>
-            <p class="game-description">Réfléchis bien… le développeur attend ton verdict.</p>
-            <div class="choice-actions">
-              <button id="choix-argent" class="choice-button money-choice" type="button">
-                <span aria-hidden="true">✦</span>
-                <span>L’argent</span>
-                <small>investissement sûr</small>
-              </button>
-              <button id="choix-amour" class="choice-button love-choice" type="button">
-                <span aria-hidden="true">♥</span>
-                <span>L’amour</span>
-                <small>valeur inestimable</small>
-              </button>
-            </div>
-            <p id="retour-choix" class="game-status" aria-live="polite"></p>
-          </div>
-        </section>
-
-        <section id="ecran-cadeau" class="screen">
-          <div class="intro-layout">
-            <div class="intro-copy">
-              <p class="eyebrow"><span class="eyebrow-line"></span> UN PETIT PROJET TRÈS SPÉCIAL</p>
-              <h1 id="titre-cadeau">Une amie en or,<br><span>version unique.</span></h1>
-              <p id="badge-anniversaire" class="age-badge"></p>
-              <p class="intro-text">J’ai écrit quelques lignes pour une personne qui rend le monde plus doux, juste en étant elle-même.</p>
-              <button id="bouton-cadeau" class="run-button">
-                <span class="play-icon">▶</span>
-                <span>Exécuter la surprise</span>
-                <kbd>ENTER</kbd>
-              </button>
-              <p class="micro-copy"><span>↳</span> Aucun bug connu. Beaucoup d’affection incluse.</p>
-            </div>
-            <div class="code-window" aria-label="Aperçu du code de la surprise">
-              <div class="code-title"><span class="js-badge">JS</span> birthday.js <span class="code-dots">•••</span></div>
-              <div class="code-lines">
-                <p><span class="ln">01</span><span class="kw">const</span> <span class="var">personne</span> = {</p>
-                <p><span class="ln">02</span>&nbsp;&nbsp;gentille: <span class="bool">true</span>,</p>
-                <p><span class="ln">03</span>&nbsp;&nbsp;exceptionnelle: <span class="bool">true</span>,</p>
-                <p><span class="ln">04</span>&nbsp;&nbsp;sourire: <span class="str">"contagieux"</span>,</p>
-                <p><span class="ln">05</span>&nbsp;&nbsp;importance: <span class="str">"inestimable"</span></p>
-                <p><span class="ln">06</span>};</p>
-                <p class="code-gap"><span class="ln">07</span></p>
-                <p><span class="ln">08</span><span class="kw">function</span> <span class="fn">celebrer</span>() {</p>
-                <p><span class="ln">09</span>&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Joyeux anniversaire !"</span>;</p>
-                <p><span class="ln">10</span>}</p>
-                <p class="code-gap"><span class="ln">11</span></p>
-                <p><span class="ln">12</span><span class="comment">// résultat : une amie en or ✨</span></p>
-                <span class="code-cursor" aria-hidden="true"></span>
-              </div>
-              <div class="code-footer"><span>●</span> All systems feeling good <span>Ln 12, Col 34</span></div>
-            </div>
-          </div>
-          <div class="terminal">
-            <div class="terminal-head"><span>TERMINAL</span><span>zsh — 80 × 24</span></div>
-            <p><span class="terminal-prompt">➜</span> npm run birthday</p>
-            <p class="terminal-output">&gt; préparation d’une surprise beaucoup trop mignonne...</p>
-            <p class="terminal-ready"><span>✓</span> Tout est prêt. Il ne manque que toi.</p>
-          </div>
-        </section>
-
-        <section id="ecran-visite" class="screen">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span> SOUVENIRS.EXE</p>
-              <h2>Quelques moments <span>à garder.</span></h2>
-            </div>
-            <span class="step-counter" id="compteur-etape">01 / 04</span>
-          </div>
-          <div class="progress-track"><span id="barre-progression"></span></div>
-          <div id="scene"></div>
-          <p id="legende" aria-live="polite"></p>
-          <div class="visit-footer">
-            <span class="memory-tag"><span>✦</span> stored in my heart</span>
-            <div class="boutons">
-              <button id="retour" class="button secondary">← Retour</button>
-              <button id="suivant" class="button">Suivant <span>→</span></button>
-            </div>
-          </div>
-        </section>
-
-        <section id="ecran-fin" class="screen">
-          <div class="final-card">
-            <div class="final-heading">
-              <div class="success-icon">✓</div>
-              <p class="eyebrow"><span class="eyebrow-line"></span> DEPLOYMENT COMPLETE</p>
-              <h1 id="titre-fin">Joyeux anniversaire <span> !</span></h1>
-            </div>
-            <div class="final-showcase">
-              <div class="collectible-wrap">
-                <button id="carte-personnalisee" class="collectible-card" type="button" aria-label="Retourner la carte d’anniversaire" aria-pressed="false">
-                  <span class="collectible-inner">
-                    <span class="collectible-face collectible-front">
-                      <span class="card-topline">KENZA.OS <i>•</i> BUILD 01</span>
-                      <img src="photos/kenza-description.png" alt="Portrait de Kenza souriante">
-                      <span class="card-front-footer"><strong>Kenza Bangaly</strong><small>FRIENDSHIP EDITION</small></span>
-                      <span class="card-scanline" aria-hidden="true"></span>
-                    </span>
-                    <span class="collectible-face collectible-back">
-                      <span class="card-back-label">FINAL_COMMIT <i>✓ SIGNED</i></span>
-                      <strong class="card-commit-prefix">feat(kenza):</strong>
-                      <span id="commit-summary" class="card-summary"></span>
-                      <span class="card-stat"><small>BIRTHDAY LEVEL</small><strong id="commit-age"></strong></span>
-                      <span class="card-stat"><small>HER RESPONSE</small><strong id="commit-response"></strong></span>
-                      <span class="card-stat"><small>HIDDEN LOGS</small><strong id="commit-secrets"></strong></span>
-                      <span class="card-stamp">UNIQUE BUILD ✦</span>
-                    </span>
-                  </span>
-                </button>
-                <p class="flip-hint">↻ Clique sur la carte pour révéler son commit secret</p>
-                <div class="qr-reveal">
-                  <img class="qr-code" src="photos/qr-kenza.svg" alt="Code QR qui ouvre le portrait de Kenza">
-                  <div class="qr-copy">
-                    <p class="qr-label">UN DERNIER SOUVENIR</p>
-                    <p>Scanne ce code pour découvrir son portrait.</p>
-                    <a class="button secondary" href="https://oli702.github.io/kenzabirth/photo.html" target="_blank" rel="noopener noreferrer">Ouvrir la photo <span>↗</span></a>
-                  </div>
-                </div>
-              </div>
-              <div class="final-message">
-                <p class="eyebrow"><span class="eyebrow-line"></span> MESSAGE COMPILÉ POUR TOI</p>
-                <p id="verdict-personnel" class="personal-verdict"></p>
-                <div class="build-box">
-                  <p class="build-label"><span>♥</span> MESSAGE DU DÉVELOPPEUR</p>
-                  <p class="message-text">À toi qui sais rendre les journées plus belles par ta gentillesse, ton écoute et ta belle énergie : merci d’être toi. Je te souhaite une année remplie de bonheur, de rires, de beaux projets et de tout ce que tu mérites. Tu es une personne rare et précieuse. Profite de chaque instant !</p>
-                  <p id="conclusion-personnelle" class="personal-conclusion" hidden></p>
-                  <p class="signature"><span>//</span> codé avec amitié, pour toi seulement.</p>
-                </div>
-                <div class="final-actions">
-                  <button id="revoir" class="button secondary">↺ Revoir les souvenirs</button>
-                  <button id="encore" class="button">Lancer les confettis <span>✦</span></button>
-                </div>
-                <p class="version">v1.0.0 — friendship edition&nbsp;&nbsp; • &nbsp;&nbsp;100% unique</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <footer class="statusbar">
-          <span><b>⌘</b> local</span><span>session active</span><span>FR <b>●</b></span>
-        </footer>
+    <section class="portrait-section" aria-label="Portrait de maman">
+      <div class="portrait-frame">
+        <img src="photos/sawadogo-description.jpg" alt="Portrait de maman">
+        <span class="portrait-caption">Notre reine du jour 👑</span>
       </div>
-    </div>
+      <p class="portrait-poem">
+        « Maman, ta force douce éclaire nos chemins,<br>
+        Ton cœur veille sur nous, aujourd’hui comme demain. »
+      </p>
+    </section>
+
+    <section class="message-section">
+      <p class="section-label">UN MESSAGE DU COEUR</p>
+      <blockquote>
+        « Merci maman pour tout ton amour, ta patience, ta sagesse et tes sacrifices.
+        Tu illumines notre famille et tu restes notre plus belle bénédiction. »
+      </blockquote>
+      <div class="thank-you-poem">
+        <p>Merci pour les efforts que personne ne voit toujours,</p>
+        <p>Pour les gestes silencieux accomplis chaque jour.</p>
+        <p>Merci pour tes bras ouverts, pour ton courage précieux,</p>
+        <p>Pour tout l’amour que tu nous donnes, en restant toi-même, simplement.</p>
+      </div>
+      <p class="birthday-wish">Que cette nouvelle année vous apporte la santé, la joie, la paix et beaucoup de bonheur.</p>
+      <p class="signature">Avec tout notre amour <span>♥</span></p>
+    </section>
+
+    <section class="memories" aria-labelledby="memories-title">
+      <p id="memories-title" class="section-label">NOS PLUS BEAUX SOUVENIRS</p>
+      <div class="photo-grid">
+        <figure>
+          <img src="photos/photo1.jpg" alt="Souvenir en famille">
+          <figcaption>« Tes sourires ont transformé nos journées ordinaires en précieux souvenirs. »</figcaption>
+        </figure>
+        <figure>
+          <img src="photos/photo2.jpg" alt="Moment heureux avec maman">
+          <figcaption>« Ta présence apporte la paix, la joie et la lumière dans notre famille. »</figcaption>
+        </figure>
+        <figure>
+          <img src="photos/photo3.jpg" alt="Un autre moment précieux">
+          <figcaption>« Chaque instant avec toi nous rappelle combien ton cœur est beau. »</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <span>Joyeux anniversaire, maman !</span>
+      <span aria-hidden="true">🌸 💜 ✨</span>
+    </footer>
   </main>
 
   <script src="script.js"></script>

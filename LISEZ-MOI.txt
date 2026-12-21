@@ -1,24 +1,15 @@
-CARTE D'ANNIVERSAIRE - mode d'emploi
+PAGE D'ANNIVERSAIRE - MODE D'EMPLOI
 
-1. Double-clique sur index.html pour ouvrir la page dans ton navigateur.
-2. Le formulaire d'accès accepte uniquement le prénom Kenza et le nom Bangaly.
-   L'âge est utilisé pour personnaliser la page, mais n'est pas enregistré.
-3. Après le formulaire, Kenza peut regarder le petit film de ses souvenirs.
-   Quatre anciennes photos sont entrecoupées de trois mini-jeux rapides.
-   Le film peut être passé à tout moment ; le mini-code d'origine vient ensuite.
-4. Reproduis la séquence de symboles du mini-jeu. Si tu confirmes que tu veux
-   continuer, choisis entre l'argent et l'amour. Si tu réponds "Pas encore",
-   décris Kenza : ta réponse apparaîtra en conclusion.
-5. Dans la galerie, clique sur "Scanner ce souvenir" sous une photo pour découvrir
-   son message caché. À la fin, retourne la carte numérique : son verso compile
-   son choix ou sa description, son âge et le nombre de secrets découverts.
-   Le QR code de la carte ouvre un portrait dédié de Kenza ; le lien "Ouvrir la
-   photo" permet d'y accéder depuis le même téléphone.
-6. Pour changer les photos, remplace les fichiers du dossier "photos" et modifie
-   la liste ETAPES en haut de script.js. Garde kenza-description.png pour l'écran
-   où elle décrit la photo.
-7. Pour changer les couleurs, modifie le bloc ":root" en haut de style.css.
-8. Pour partager un lien, dépose le dossier sur https://app.netlify.com/drop
-   ou utilise GitHub Pages.
+1. Double-cliquez sur index.html pour ouvrir la page.
+2. Tout s'affiche immédiatement : le nom, le message, le portrait et les photos.
+3. Cliquez sur "Célébrer maman" pour lancer les confettis.
+4. Pour changer les images, remplacez les fichiers suivants :
+   - photos/sawadogo-description.jpg pour le portrait principal
+   - photos/photo1.jpg
+   - photos/photo2.jpg
+   - photos/photo3.jpg
+5. Pour changer les couleurs, modifiez le bloc ":root" au début de style.css.
+6. Pour partager la page, déposez le dossier sur https://app.netlify.com/drop
+   ou utilisez GitHub Pages.
 
-Après chaque modification, enregistre les fichiers et recharge la page.
+Après chaque modification, enregistrez les fichiers et rechargez la page.
